@@ -1,0 +1,765 @@
+{
+  "packages": [
+    {
+      "id": "fotovoltika",
+      "product": "Fotovoltika",
+      "title": "Fotovoltika",
+      "description": "Postupne zostavte fotovoltaický systém podľa výkonu, strechy, batérie a nabíjania.",
+      "href": "/konfigurator/fotovoltika",
+      "image": "/images/fotovoltika.svg",
+      "features": [
+        "Výkon systému",
+        "Konštrukcia na strechu",
+        "Batéria a nabíjačka",
+        "Návrh, PD a montáž"
+      ],
+      "configurator": "fotovoltika",
+      "basePrice": 4990,
+      "currency": "EUR"
+    },
+    {
+      "id": "tepelne-cerpadlo",
+      "product": "Tepelné čerpadlo",
+      "title": "Tepelné čerpadlo",
+      "description": "Vyberte výkon, nádrž na teplú vodu a služby potrebné pre kompletné riešenie.",
+      "href": "/konfigurator/tepelne-cerpadlo",
+      "image": "/images/tepelne-cerpadlo.svg",
+      "features": [
+        "Výkon systému",
+        "Nádrž na teplú vodu",
+        "Technický návrh",
+        "Projektová dokumentácia a montáž"
+      ],
+      "configurator": "tepelne-cerpadlo",
+      "basePrice": 7900,
+      "currency": "EUR"
+    }
+  ],
+  "configurators": {
+    "fotovoltika": {
+      "id": "fotovoltika",
+      "title": "Fotovoltaika",
+      "eyebrow": "Konfigurátor",
+      "submitLabel": "Vyžiadať cenovú ponuku",
+      "steps": [
+        {
+          "id": "customer",
+          "title": "Pre koho je riešenie?",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 2,
+          "field": "segment",
+          "options": [
+            {
+              "value": "Domácnosť / malá firma",
+              "label": "Domácnosť / malá firma",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "Firma",
+              "label": "Firma",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "title": "Zvoľte výkon systému",
+          "description": "Výber výkonu určí približný párny počet panelov pri výkone 550 Wp.",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 4,
+          "field": "power",
+          "optionsByField": {
+            "segment": {
+              "Domácnosť / malá firma": [
+                {
+                  "value": "8 kW",
+                  "label": "8 kW",
+                  "price": 4500
+                },
+                {
+                  "value": "10 kW",
+                  "label": "10 kW",
+                  "default": true,
+                  "price": 5900
+                },
+                {
+                  "value": "12 kW",
+                  "label": "12 kW",
+                  "price": 7200
+                },
+                {
+                  "value": "15 kW",
+                  "label": "15 kW",
+                  "price": 8800
+                }
+              ],
+              "Firma": [
+                {
+                  "value": "20 kW",
+                  "label": "20 kW",
+                  "default": true,
+                  "price": 11200
+                },
+                {
+                  "value": "25 kW",
+                  "label": "25 kW",
+                  "price": 13800
+                },
+                {
+                  "value": "30 kW",
+                  "label": "30 kW",
+                  "price": 16500
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "panelCount",
+          "title": "Zvoľte počet panelov",
+          "description": "Vyberte párny počet panelov od 4 do 64.",
+          "component": "range",
+          "selection": "single",
+          "layout": "grid",
+          "field": "panelCount",
+          "min": 4,
+          "max": 64,
+          "step": 2,
+          "default": 20,
+          "pricePerUnit": 350
+        },
+        {
+          "id": "roof",
+          "title": "Konštrukcia na strechu",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 2,
+          "field": "roof",
+          "options": [
+            {
+              "value": "Rovná strecha",
+              "label": "Rovná strecha",
+              "price": 600
+            },
+            {
+              "value": "Šikmá strecha – škridla",
+              "label": "Šikmá strecha – škridla",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "Šikmá strecha – trapézový plech",
+              "label": "Šikmá strecha – trapézový plech",
+              "price": 900
+            },
+            {
+              "value": "Šikmá strecha – falcovaná krytina",
+              "label": "Šikmá strecha – falcovaná krytina",
+              "price": 1200
+            }
+          ]
+        },
+        {
+          "id": "battery",
+          "title": "Batériové úložisko",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 3,
+          "field": "battery",
+          "options": [
+            {
+              "value": "Bez batérie",
+              "label": "Bez batérie",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "10 kWh",
+              "label": "10 kWh",
+              "price": 5200
+            },
+            {
+              "value": "15 kWh",
+              "label": "15 kWh",
+              "price": 6800
+            },
+            {
+              "value": "20 kWh",
+              "label": "20 kWh",
+              "price": 8400
+            },
+            {
+              "value": "25 kWh",
+              "label": "25 kWh",
+              "price": 9900
+            },
+            {
+              "value": "30 kWh",
+              "label": "30 kWh",
+              "price": 11400
+            }
+          ]
+        },
+        {
+          "id": "charger",
+          "title": "Elektronabíjačka",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 2,
+          "field": "charger",
+          "options": [
+            {
+              "value": "Bez nabíjačky",
+              "label": "Bez nabíjačky",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "11 kW",
+              "label": "11 kW",
+              "price": 1800
+            },
+            {
+              "value": "22 kW",
+              "label": "22 kW",
+              "price": 2400
+            },
+            {
+              "value": "30 kW",
+              "label": "30 kW",
+              "price": 3200
+            }
+          ]
+        },
+        {
+          "id": "services",
+          "title": "Dokumentácia a realizácia",
+          "component": "choice",
+          "selection": "multiple",
+          "layout": "grid",
+          "columns": 2,
+          "fields": [
+            {
+              "key": "technicalDesign",
+              "value": true,
+              "label": "Technický návrh",
+              "default": true,
+              "price": 800
+            },
+            {
+              "key": "documentation",
+              "value": true,
+              "label": "Vypracovanie PD",
+              "default": false,
+              "price": 900
+            },
+            {
+              "key": "installation",
+              "value": true,
+              "label": "Montáž",
+              "default": true,
+              "price": 2200
+            }
+          ]
+        },
+        
+        {
+          "id": "contact",
+          "title": "Kontaktné údaje",
+          "description": "Vyplňte údaje, aby sme sa mohli spojiť ohľadom cenovej ponuky.",
+          "component": "form",
+          "formFields": [
+            {
+              "key": "name",
+              "label": "Meno a priezvisko",
+              "type": "text",
+              "required": true,
+              "placeholder": "Ján Novák"
+            },
+            {
+              "key": "phone",
+              "label": "Telefón",
+              "type": "tel",
+              "required": true,
+              "placeholder": "+421"
+            },
+            {
+              "key": "email",
+              "label": "E-mail",
+              "type": "email",
+              "required": true,
+              "placeholder": "vas@email.sk"
+            },
+            {
+              "key": "street",
+              "label": "Ulica",
+              "type": "text",
+              "required": true,
+              "placeholder": "Názov ulice"
+            },
+            {
+              "key": "houseNumber",
+              "label": "Číslo domu",
+              "type": "text",
+              "required": true,
+              "placeholder": "Napr. 12"
+            },
+            {
+              "key": "city",
+              "label": "Mesto",
+              "type": "text",
+              "required": true,
+              "placeholder": "Mesto"
+            },
+            {
+              "key": "postalCode",
+              "label": "PSČ",
+              "type": "text",
+              "required": true,
+              "placeholder": "010 01"
+            },
+            {
+              "key": "country",
+              "label": "Štát",
+              "type": "text",
+              "required": true,
+              "placeholder": "Slovensko",
+              "default": "Slovensko"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "Zhrnutie konfigurácie",
+          "description": "Skontrolujte všetky parametre a pošlite nám požiadavku na cenovú ponuku.",
+          "component": "summary",
+          "payment": {
+            "title": "Dokončenie objednávky",
+            "accountChoices": [
+              {
+                "value": "account",
+                "label": "Prihlásiť sa do účtu"
+              },
+              {
+                "value": "guest",
+                "label": "Pokračovať ako hosť",
+                "default": true
+              }
+            ],
+            "paymentMethods": [
+              {
+                "value": "card",
+                "label": "Platobná karta",
+                "default": true
+              },
+              {
+                "value": "bank",
+                "label": "Bankový prevod"
+              },
+              {
+                "value": "invoice",
+                "label": "Platba na faktúru"
+              }
+            ],
+            "consents": [
+              {
+                "key": "gdprConsent",
+                "label": "Súhlasím so spracovaním osobných údajov na účely spracovania objednávky a poskytnutia cenovej ponuky.",
+                "required": true
+              },
+              {
+                "key": "termsConsent",
+                "label": "Potvrdzujem, že som sa oboznámil(a) s obchodnými podmienkami a spôsobom platby.",
+                "required": true
+              },
+              {
+                "key": "withdrawalConsent",
+                "label": "Beriem na vedomie, že pri zakúpení energetického riešenia na mieru môžu existovať pravidlá výnimiek pri práve na odstúpenie.",
+                "required": false
+              }
+            ]
+          }
+        }
+      ],
+      "summary": [
+        {
+          "field": "segment",
+          "label": "Pre koho"
+        },
+        {
+          "field": "power",
+          "label": "Výkon"
+        },
+        {
+          "field": "roof",
+          "label": "Strecha"
+        },
+        {
+          "field": "battery",
+          "label": "Batéria"
+        },
+        {
+          "field": "charger",
+          "label": "Nabíjačka"
+        },
+        {
+          "field": "delivery",
+          "label": "Objednávka"
+        },
+        {
+          "field": "panelCount",
+          "label": "Počet panelov",
+          "suffix": " ks"
+        },
+        {
+          "field": "name",
+          "label": "Meno"
+        },
+        {
+          "field": "phone",
+          "label": "Telefón"
+        },
+        {
+          "field": "email",
+          "label": "E-mail"
+        },
+        {
+          "field": "street",
+          "label": "Ulica"
+        },
+        {
+          "field": "houseNumber",
+          "label": "Číslo domu"
+        },
+        {
+          "field": "city",
+          "label": "Mesto"
+        },
+        {
+          "field": "postalCode",
+          "label": "PSČ"
+        },
+        {
+          "field": "country",
+          "label": "Štát"
+        }
+      ],
+      "basePrice": 4990,
+      "currency": "EUR"
+    },
+    "tepelne-cerpadlo": {
+      "id": "tepelne-cerpadlo",
+      "title": "Tepelné čerpadlo",
+      "eyebrow": "Konfigurátor",
+      "submitLabel": "Vyžiadať cenovú ponuku",
+      "steps": [
+        {
+          "id": "customer",
+          "title": "Pre koho je riešenie?",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 2,
+          "field": "segment",
+          "options": [
+            {
+              "value": "Domácnosť / malá firma",
+              "label": "Domácnosť / malá firma",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "Firma",
+              "label": "Firma",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "title": "Zvoľte výkon tepelného čerpadla",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 4,
+          "field": "power",
+          "optionsByField": {
+            "segment": {
+              "Domácnosť / malá firma": [
+                {
+                  "value": "10 kW",
+                  "label": "10 kW",
+                  "price": 6200
+                },
+                {
+                  "value": "12 kW",
+                  "label": "12 kW",
+                  "default": true,
+                  "price": 7400
+                },
+                {
+                  "value": "14 kW",
+                  "label": "14 kW",
+                  "price": 8600
+                },
+                {
+                  "value": "16 kW",
+                  "label": "16 kW",
+                  "price": 9800
+                }
+              ],
+              "Firma": [
+                {
+                  "value": "24 kW",
+                  "label": "24 kW",
+                  "default": true,
+                  "price": 14500
+                },
+                {
+                  "value": "40 kW",
+                  "label": "40 kW",
+                  "price": 22000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tank",
+          "title": "Nádrž na teplú vodu",
+          "component": "choice",
+          "selection": "single",
+          "layout": "grid",
+          "columns": 3,
+          "field": "tank",
+          "options": [
+            {
+              "value": "250 l",
+              "label": "250 l",
+              "default": true,
+              "price": 0
+            },
+            {
+              "value": "500 l",
+              "label": "500 l",
+              "price": 800
+            },
+            {
+              "value": "1 000 l",
+              "label": "1 000 l",
+              "price": 2100
+            }
+          ]
+        },
+        {
+          "id": "services",
+          "title": "Dokumentácia a realizácia",
+          "component": "choice",
+          "selection": "multiple",
+          "layout": "grid",
+          "columns": 2,
+          "fields": [
+            {
+              "key": "technicalDesign",
+              "value": true,
+              "label": "Technický návrh",
+              "default": true,
+              "price": 800
+            },
+            {
+              "key": "documentation",
+              "value": true,
+              "label": "Vypracovanie PD",
+              "default": false,
+              "price": 900
+            },
+            {
+              "key": "installation",
+              "value": true,
+              "label": "Montáž",
+              "default": true,
+              "price": 2200
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Kontaktné údaje",
+          "description": "Vyplňte údaje, aby sme sa mohli spojiť ohľadom cenovej ponuky.",
+          "component": "form",
+          "formFields": [
+            {
+              "key": "name",
+              "label": "Meno a priezvisko",
+              "type": "text",
+              "required": true,
+              "placeholder": "Ján Novák"
+            },
+            {
+              "key": "phone",
+              "label": "Telefón",
+              "type": "tel",
+              "required": true,
+              "placeholder": "+421"
+            },
+            {
+              "key": "email",
+              "label": "E-mail",
+              "type": "email",
+              "required": true,
+              "placeholder": "vas@email.sk"
+            },
+            {
+              "key": "street",
+              "label": "Ulica",
+              "type": "text",
+              "required": true,
+              "placeholder": "Názov ulice"
+            },
+            {
+              "key": "houseNumber",
+              "label": "Číslo domu",
+              "type": "text",
+              "required": true,
+              "placeholder": "Napr. 12"
+            },
+            {
+              "key": "city",
+              "label": "Mesto",
+              "type": "text",
+              "required": true,
+              "placeholder": "Mesto"
+            },
+            {
+              "key": "postalCode",
+              "label": "PSČ",
+              "type": "text",
+              "required": true,
+              "placeholder": "010 01"
+            },
+            {
+              "key": "country",
+              "label": "Štát",
+              "type": "text",
+              "required": true,
+              "placeholder": "Slovensko",
+              "default": "Slovensko"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "Zhrnutie konfigurácie",
+          "description": "Skontrolujte všetky parametre a pošlite nám požiadavku na cenovú ponuku.",
+          "component": "summary",
+          "payment": {
+            "title": "Dokončenie objednávky",
+            "accountChoices": [
+              {
+                "value": "account",
+                "label": "Prihlásiť sa do účtu"
+              },
+              {
+                "value": "guest",
+                "label": "Pokračovať ako hosť",
+                "default": true
+              }
+            ],
+            "paymentMethods": [
+              {
+                "value": "card",
+                "label": "Platobná karta",
+                "default": true
+              },
+              {
+                "value": "bank",
+                "label": "Bankový prevod"
+              },
+              {
+                "value": "invoice",
+                "label": "Platba na faktúru"
+              }
+            ],
+            "consents": [
+              {
+                "key": "gdprConsent",
+                "label": "Súhlasím so spracovaním osobných údajov na účely spracovania objednávky a poskytnutia cenovej ponuky.",
+                "required": true
+              },
+              {
+                "key": "termsConsent",
+                "label": "Potvrdzujem, že som sa oboznámil(a) s obchodnými podmienkami a spôsobom platby.",
+                "required": true
+              },
+              {
+                "key": "withdrawalConsent",
+                "label": "Beriem na vedomie, že pri zakúpení energetického riešenia na mieru môžu existovať pravidlá výnimiek pri práve na odstúpenie.",
+                "required": false
+              }
+            ]
+          }
+        }
+      ],
+      "summary": [
+        {
+          "field": "segment",
+          "label": "Pre koho"
+        },
+        {
+          "field": "power",
+          "label": "Výkon"
+        },
+        {
+          "field": "tank",
+          "label": "Nádrž TÚV"
+        },
+        {
+          "field": "delivery",
+          "label": "Objednávka"
+        },
+        {
+          "field": "name",
+          "label": "Meno"
+        },
+        {
+          "field": "phone",
+          "label": "Telefón"
+        },
+        {
+          "field": "email",
+          "label": "E-mail"
+        },
+        {
+          "field": "street",
+          "label": "Ulica"
+        },
+        {
+          "field": "houseNumber",
+          "label": "Číslo domu"
+        },
+        {
+          "field": "city",
+          "label": "Mesto"
+        },
+        {
+          "field": "postalCode",
+          "label": "PSČ"
+        },
+        {
+          "field": "country",
+          "label": "Štát"
+        }
+      ],
+      "basePrice": 7900,
+      "currency": "EUR"
+    }
+  }
+}
